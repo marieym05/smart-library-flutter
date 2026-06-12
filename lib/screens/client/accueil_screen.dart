@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../../providers/utilisateur_provider.dart';
 import 'livres_screen.dart';
 import 'mes_emprunts_screen.dart';
@@ -17,14 +18,15 @@ class AccueilScreen extends StatefulWidget {
 class _AccueilScreenState extends State<AccueilScreen> {
   int _indexPage = 0;
 
-  final List<Widget> _pages = const [
-    _AccueilPage(),
-    LivresScreen(),
-    MesEmpruntsScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final List<Widget> _pages = const [
+      _AccueilPage(),
+      LivresScreen(),
+      MesEmpruntsScreen(),
+    ];
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF1565C0),
@@ -52,18 +54,18 @@ class _AccueilScreenState extends State<AccueilScreen> {
         selectedItemColor: const Color(0xFF1565C0),
         unselectedItemColor: Colors.grey,
         onTap: (index) => setState(() => _indexPage = index),
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Accueil',
+            icon: const Icon(Icons.home),
+            label: l10n.accueil,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book),
-            label: 'Livres',
+            icon: const Icon(Icons.menu_book),
+            label: l10n.livres,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.swap_horiz),
-            label: 'Mes emprunts',
+            icon: const Icon(Icons.swap_horiz),
+            label: l10n.mesEmprunts,
           ),
         ],
       ),
@@ -78,6 +80,7 @@ class _AccueilPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final utilisateur =
         Provider.of<UtilisateurProvider>(context).utilisateurConnecte;
+    final l10n = AppLocalizations.of(context)!;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -98,9 +101,9 @@ class _AccueilPage extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Bienvenue !',
-                        style: TextStyle(color: Colors.white70, fontSize: 14),
+                      Text(
+                        l10n.bienvenue,
+                        style: const TextStyle(color: Colors.white70, fontSize: 14),
                       ),
                       Text(
                         utilisateur?.nom ?? '',
@@ -117,9 +120,9 @@ class _AccueilPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          const Text(
-            'Que voulez-vous faire ?',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          Text(
+            l10n.queVoulezVousFaire,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           GridView.count(
@@ -131,7 +134,7 @@ class _AccueilPage extends StatelessWidget {
             children: [
               _CarteAction(
                 icone: Icons.menu_book,
-                titre: 'Catalogue',
+                titre: l10n.catalogue,
                 couleur: Colors.blue,
                 onTap: () {
                   Navigator.push(
@@ -142,7 +145,7 @@ class _AccueilPage extends StatelessWidget {
               ),
               _CarteAction(
                 icone: Icons.search,
-                titre: 'Rechercher',
+                titre: l10n.rechercher,
                 couleur: Colors.green,
                 onTap: () {
                   final state =
@@ -152,7 +155,7 @@ class _AccueilPage extends StatelessWidget {
               ),
               _CarteAction(
                 icone: Icons.swap_horiz,
-                titre: 'Mes emprunts',
+                titre: l10n.mesEmprunts,
                 couleur: Colors.orange,
                 onTap: () {
                   final state =
@@ -162,7 +165,7 @@ class _AccueilPage extends StatelessWidget {
               ),
               _CarteAction(
                 icone: Icons.person,
-                titre: 'Mon profil',
+                titre: l10n.monProfil,
                 couleur: Colors.purple,
                 onTap: () {
                   Navigator.push(

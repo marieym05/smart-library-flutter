@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
+import '../providers/locale_provider.dart';
 import '../providers/utilisateur_provider.dart';
 import 'register_screen.dart';
 import 'admin/dashboard_screen.dart';
@@ -25,11 +27,14 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _connecter() async {
+    final l10n = AppLocalizations.of(context)!;
     final provider = Provider.of<UtilisateurProvider>(context, listen: false);
     final succes = await provider.connecter(
       _emailController.text.trim(),
       _motDePasseController.text.trim(),
     );
+
+    if (!mounted) return;
 
     if (succes) {
       if (provider.estAdmin) {
@@ -45,8 +50,8 @@ class _LoginScreenState extends State<LoginScreen> {
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Email ou mot de passe incorrect'),
+        SnackBar(
+          content: Text(l10n.erreurConnexion),
           backgroundColor: Colors.red,
         ),
       );
@@ -56,12 +61,20 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<UtilisateurProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: const Color(0xFF1565C0),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        actions: const [
+          _LanguageSelector(),
+        ],
+      ),
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
           child: Card(
             elevation: 8,
             shape: RoundedRectangleBorder(
@@ -78,9 +91,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: Color(0xFF1565C0),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Bibliothèque',
-                    style: TextStyle(
+                  Text(
+                    l10n.appTitle,
+                    style: const TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF1565C0),
@@ -91,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
-                      labelText: 'Email',
+                      labelText: l10n.email,
                       prefixIcon: const Icon(Icons.email),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -103,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _motDePasseController,
                     obscureText: !_motDePasseVisible,
                     decoration: InputDecoration(
-                      labelText: 'Mot de passe',
+                      labelText: l10n.motDePasse,
                       prefixIcon: const Icon(Icons.lock),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -137,9 +150,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       child: provider.chargement
                           ? const CircularProgressIndicator(color: Colors.white)
-                          : const Text(
-                        'Se connecter',
-                        style: TextStyle(fontSize: 16),
+                          : Text(
+                        l10n.connexion,
+                        style: const TextStyle(fontSize: 16),
                       ),
                     ),
                   ),
@@ -152,13 +165,48 @@ class _LoginScreenState extends State<LoginScreen> {
                             builder: (_) => const RegisterScreen()),
                       );
                     },
-                    child: const Text("Pas encore de compte ? S'inscrire"),
+                    child: Text(l10n.pasDeCompte),
                   ),
                 ],
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LanguageSelector extends StatelessWidget {
+  const _LanguageSelector();
+
+  @override
+  Widget build(BuildContext context) {
+    final localeProvider = Provider.of<LocaleProvider>(context);
+    final currentLang = localeProvider.locale.languageCode;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: DropdownButton<String>(
+        value: currentLang,
+        dropdownColor: const Color(0xFF1565C0),
+        icon: const Icon(Icons.language, color: Colors.white),
+        underline: const SizedBox(),
+        onChanged: (String? newValue) {
+          if (newValue != null) {
+            localeProvider.changerLocale(newValue);
+          }
+        },
+        items: const [
+          DropdownMenuItem<String>(
+            value: 'fr',
+            child: Text('Français', style: TextStyle(color: Colors.white)),
+          ),
+          DropdownMenuItem<String>(
+            value: 'ar',
+            child: Text('العربية', style: TextStyle(color: Colors.white)),
+          ),
+        ],
       ),
     );
   }

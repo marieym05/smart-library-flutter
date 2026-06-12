@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../../providers/livre_provider.dart';
 import '../../providers/utilisateur_provider.dart';
 import '../../providers/emprunt_provider.dart';
@@ -32,6 +33,7 @@ class _LivresScreenState extends State<LivresScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<LivreProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       children: [
@@ -40,7 +42,7 @@ class _LivresScreenState extends State<LivresScreen> {
           child: TextField(
             controller: _rechercheController,
             decoration: InputDecoration(
-              hintText: 'Rechercher un livre...',
+              hintText: l10n.rechercher,
               prefixIcon: const Icon(Icons.search),
               suffixIcon: IconButton(
                 icon: const Icon(Icons.clear),
@@ -66,7 +68,7 @@ class _LivresScreenState extends State<LivresScreen> {
           child: provider.chargement
               ? const Center(child: CircularProgressIndicator())
               : provider.livres.isEmpty
-              ? const Center(child: Text('Aucun livre disponible'))
+              ? Center(child: Text(l10n.aucunLivre))
               : ListView.builder(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: _rechercheController.text.isNotEmpty
@@ -85,13 +87,20 @@ class _LivresScreenState extends State<LivresScreen> {
   }
 }
 
-class _CarteLivre extends StatelessWidget {
+class _CarteLivre extends StatefulWidget {
   final Livre livre;
 
   const _CarteLivre({required this.livre});
 
   @override
+  State<_CarteLivre> createState() => _CarteLivreState();
+}
+
+class _CarteLivreState extends State<_CarteLivre> {
+  @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 3,
@@ -124,7 +133,7 @@ class _CarteLivre extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        livre.titre,
+                        widget.livre.titre,
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -132,12 +141,12 @@ class _CarteLivre extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        livre.auteur,
+                        widget.livre.auteur,
                         style: const TextStyle(color: Colors.grey),
                       ),
-                      if (livre.categorie != null)
+                      if (widget.livre.categorie != null && widget.livre.categorie!.isNotEmpty)
                         Text(
-                          livre.categorie!,
+                          widget.livre.categorie!,
                           style: const TextStyle(
                             color: Colors.blue,
                             fontSize: 12,
@@ -152,11 +161,11 @@ class _CarteLivre extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: livre.disponible ? Colors.green : Colors.red,
+                    color: widget.livre.disponible ? Colors.green : Colors.red,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    livre.disponible ? 'Disponible' : 'Indisponible',
+                    widget.livre.disponible ? l10n.disponible : l10n.indisponible,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 11,
@@ -166,15 +175,15 @@ class _CarteLivre extends StatelessWidget {
                 ),
               ],
             ),
-            if (livre.description != null && livre.description!.isNotEmpty)
+            if (widget.livre.description != null && widget.livre.description!.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  livre.description!,
+                  widget.livre.description!,
                   style: const TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ),
-            if (livre.disponible)
+            if (widget.livre.disponible)
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton.icon(
@@ -184,28 +193,31 @@ class _CarteLivre extends StatelessWidget {
                             .utilisateurConnecte;
                     final emprunt = Emprunt(
                       utilisateur: utilisateur!,
-                      livre: livre,
+                      livre: widget.livre,
                       status: 'EN_ATTENTE',
                     );
                     final succes = await Provider.of<EmpruntProvider>(
                       context,
                       listen: false,
                     ).demanderEmprunt(emprunt);
+
+                    if (!mounted) return;
+
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
                           succes
-                              ? 'Demande d\'emprunt envoyée !'
-                              : 'Erreur lors de la demande',
+                              ? l10n.demandeEmpruntEnvoyee
+                              : l10n.erreurDemandeEmprunt,
                         ),
                         backgroundColor: succes ? Colors.green : Colors.red,
                       ),
                     );
                   },
                   icon: const Icon(Icons.swap_horiz, color: Color(0xFF1565C0)),
-                  label: const Text(
-                    'Demander emprunt',
-                    style: TextStyle(color: Color(0xFF1565C0)),
+                  label: Text(
+                    l10n.demanderEmprunt,
+                    style: const TextStyle(color: Color(0xFF1565C0)),
                   ),
                 ),
               ),

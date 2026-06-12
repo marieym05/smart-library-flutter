@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../../providers/utilisateur_provider.dart';
 import '../../providers/livre_provider.dart';
 import '../../providers/emprunt_provider.dart';
@@ -18,21 +19,22 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   int _indexPage = 0;
 
-  final List<Widget> _pages = const [
-    _DashboardPage(),
-    GestionLivresScreen(),
-    GestionEmpruntsScreen(),
-    GestionUtilisateursScreen(),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final List<Widget> _pages = const [
+      _DashboardPage(),
+      GestionLivresScreen(),
+      GestionEmpruntsScreen(),
+      GestionUtilisateursScreen(),
+    ];
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF1565C0),
-        title: const Text(
-          'Administration',
-          style: TextStyle(color: Colors.white),
+        title: Text(
+          l10n.administration,
+          style: const TextStyle(color: Colors.white),
         ),
         actions: [
           IconButton(
@@ -55,22 +57,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
         unselectedItemColor: Colors.grey,
         type: BottomNavigationBarType.fixed,
         onTap: (index) => setState(() => _indexPage = index),
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard),
-            label: 'Dashboard',
+            icon: const Icon(Icons.dashboard),
+            label: l10n.dashboard,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.menu_book),
-            label: 'Livres',
+            icon: const Icon(Icons.menu_book),
+            label: l10n.livres,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.swap_horiz),
-            label: 'Emprunts',
+            icon: const Icon(Icons.swap_horiz),
+            label: l10n.emprunts,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Utilisateurs',
+            icon: const Icon(Icons.people),
+            label: l10n.utilisateurs,
           ),
         ],
       ),
@@ -103,15 +105,16 @@ class _DashboardPageState extends State<_DashboardPage> {
     final utilisateurs = Provider.of<UtilisateurProvider>(context).utilisateurs;
     final empruntsEnAttente = emprunts.where((e) => e.status == 'EN_ATTENTE').length;
     final empruntsConfirmes = emprunts.where((e) => e.status == 'CONFIRME').length;
+    final l10n = AppLocalizations.of(context)!;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Tableau de bord',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          Text(
+            l10n.tableauDeBord,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           GridView.count(
@@ -122,7 +125,7 @@ class _DashboardPageState extends State<_DashboardPage> {
             mainAxisSpacing: 12,
             children: [
               _CarteStatistique(
-                titre: 'Livres',
+                titre: l10n.livres,
                 valeur: livres.length.toString(),
                 icone: Icons.menu_book,
                 couleur: Colors.blue,
@@ -132,7 +135,7 @@ class _DashboardPageState extends State<_DashboardPage> {
                 },
               ),
               _CarteStatistique(
-                titre: 'Utilisateurs',
+                titre: l10n.utilisateurs,
                 valeur: utilisateurs.length.toString(),
                 icone: Icons.people,
                 couleur: Colors.green,
@@ -142,7 +145,7 @@ class _DashboardPageState extends State<_DashboardPage> {
                 },
               ),
               _CarteStatistique(
-                titre: 'En attente',
+                titre: l10n.enAttente,
                 valeur: empruntsEnAttente.toString(),
                 icone: Icons.hourglass_empty,
                 couleur: Colors.orange,
@@ -152,7 +155,7 @@ class _DashboardPageState extends State<_DashboardPage> {
                 },
               ),
               _CarteStatistique(
-                titre: 'Confirmés',
+                titre: l10n.confirmes,
                 valeur: empruntsConfirmes.toString(),
                 icone: Icons.check_circle,
                 couleur: Colors.purple,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../providers/utilisateur_provider.dart';
 import '../models/utilisateur.dart';
 
@@ -25,12 +26,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   Future<void> _inscrire() async {
+    final l10n = AppLocalizations.of(context)!;
     if (_nomController.text.isEmpty ||
         _emailController.text.isEmpty ||
         _motDePasseController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Veuillez remplir tous les champs'),
+        SnackBar(
+          content: Text(l10n.remplirChamps),
           backgroundColor: Colors.orange,
         ),
       );
@@ -47,18 +49,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     final succes = await provider.inscrire(utilisateur);
 
+    if (!mounted) return;
+
     if (succes) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Inscription réussie ! Connectez-vous.'),
+        SnackBar(
+          content: Text(l10n.inscriptionReussie),
           backgroundColor: Colors.green,
         ),
       );
       Navigator.pop(context);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Erreur lors de l\'inscription'),
+        SnackBar(
+          content: Text(l10n.erreurInscription),
           backgroundColor: Colors.red,
         ),
       );
@@ -68,6 +72,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<UtilisateurProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: const Color(0xFF1565C0),
@@ -95,9 +100,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     color: Color(0xFF1565C0),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Créer un compte',
-                    style: TextStyle(
+                  Text(
+                    l10n.creerCompte,
+                    style: const TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF1565C0),
@@ -107,7 +112,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   TextField(
                     controller: _nomController,
                     decoration: InputDecoration(
-                      labelText: 'Nom complet',
+                      labelText: l10n.nom,
                       prefixIcon: const Icon(Icons.person),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -119,7 +124,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
-                      labelText: 'Email',
+                      labelText: l10n.email,
                       prefixIcon: const Icon(Icons.email),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -131,7 +136,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     controller: _motDePasseController,
                     obscureText: !_motDePasseVisible,
                     decoration: InputDecoration(
-                      labelText: 'Mot de passe',
+                      labelText: l10n.motDePasse,
                       prefixIcon: const Icon(Icons.lock),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -165,16 +170,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       child: provider.chargement
                           ? const CircularProgressIndicator(color: Colors.white)
-                          : const Text(
-                        "S'inscrire",
-                        style: TextStyle(fontSize: 16),
+                          : Text(
+                        l10n.inscription,
+                        style: const TextStyle(fontSize: 16),
                       ),
                     ),
                   ),
                   const SizedBox(height: 16),
                   TextButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Déjà un compte ? Se connecter'),
+                    child: Text(l10n.dejaunCompte),
                   ),
                 ],
               ),

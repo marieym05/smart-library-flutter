@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../../providers/utilisateur_provider.dart';
 
 class GestionUtilisateursScreen extends StatefulWidget {
@@ -22,16 +23,16 @@ class _GestionUtilisateursScreenState
   }
 
   void _confirmerSuppression(int id) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Confirmer la suppression'),
-        content:
-        const Text('Voulez-vous vraiment supprimer cet utilisateur ?'),
+        title: Text(l10n.confirmerSuppressionLivre),
+        content: Text(l10n.confirmerSuppressionUtilisateur),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Annuler'),
+            child: Text(l10n.annuler),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
@@ -40,9 +41,9 @@ class _GestionUtilisateursScreenState
                   .supprimer(id);
               Navigator.pop(context);
             },
-            child: const Text(
-              'Supprimer',
-              style: TextStyle(color: Colors.white),
+            child: Text(
+              l10n.supprimer,
+              style: const TextStyle(color: Colors.white),
             ),
           ),
         ],
@@ -53,12 +54,13 @@ class _GestionUtilisateursScreenState
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<UtilisateurProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: provider.chargement
           ? const Center(child: CircularProgressIndicator())
           : provider.utilisateurs.isEmpty
-          ? const Center(child: Text('Aucun utilisateur'))
+          ? Center(child: Text(l10n.aucunUtilisateur))
           : ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: provider.utilisateurs.length,

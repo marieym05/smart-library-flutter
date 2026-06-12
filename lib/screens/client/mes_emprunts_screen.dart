@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../../providers/emprunt_provider.dart';
 import '../../providers/utilisateur_provider.dart';
 
@@ -43,16 +44,16 @@ class _MesEmpruntsScreenState extends State<MesEmpruntsScreen> {
     }
   }
 
-  String _libelleStatut(String statut) {
+  String _libelleStatut(String statut, AppLocalizations l10n) {
     switch (statut) {
       case 'EN_ATTENTE':
-        return 'En attente';
+        return l10n.enAttente;
       case 'CONFIRME':
-        return 'Confirmé';
+        return l10n.statutConfirme;
       case 'RETOURNE':
-        return 'Retourné';
+        return l10n.statutRetourne;
       case 'REFUSE':
-        return 'Refusé';
+        return l10n.statutRefuse;
       default:
         return statut;
     }
@@ -61,20 +62,21 @@ class _MesEmpruntsScreenState extends State<MesEmpruntsScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<EmpruntProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: provider.chargement
           ? const Center(child: CircularProgressIndicator())
           : provider.emprunts.isEmpty
-          ? const Center(
+          ? Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.swap_horiz, size: 64, color: Colors.grey),
-            SizedBox(height: 16),
+            const Icon(Icons.swap_horiz, size: 64, color: Colors.grey),
+            const SizedBox(height: 16),
             Text(
-              'Aucun emprunt pour le moment',
-              style: TextStyle(color: Colors.grey, fontSize: 16),
+              l10n.aucunEmpruntAttente,
+              style: const TextStyle(color: Colors.grey, fontSize: 16),
             ),
           ],
         ),
@@ -117,7 +119,7 @@ class _MesEmpruntsScreenState extends State<MesEmpruntsScreen> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          _libelleStatut(emprunt.status),
+                          _libelleStatut(emprunt.status, l10n),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -143,7 +145,7 @@ class _MesEmpruntsScreenState extends State<MesEmpruntsScreen> {
                           size: 16, color: Colors.grey),
                       const SizedBox(width: 4),
                       Text(
-                        'Demande : ${emprunt.loanDate ?? "-"}',
+                        l10n.demandeDate(emprunt.loanDate ?? "-"),
                         style: const TextStyle(fontSize: 12),
                       ),
                     ],
@@ -155,7 +157,7 @@ class _MesEmpruntsScreenState extends State<MesEmpruntsScreen> {
                             size: 16, color: Colors.grey),
                         const SizedBox(width: 4),
                         Text(
-                          'Retour prévu : ${emprunt.returnDate}',
+                          l10n.retourPrevu(emprunt.returnDate!),
                           style: const TextStyle(fontSize: 12),
                         ),
                       ],

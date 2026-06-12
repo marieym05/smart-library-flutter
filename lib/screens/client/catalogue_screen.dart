@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../../providers/livre_provider.dart';
 import '../../models/livre.dart';
 import '../../providers/utilisateur_provider.dart';
@@ -24,18 +25,21 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<LivreProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     // Grouper les livres par catégorie
     final Map<String, List<Livre>> livresParCategorie = {};
     for (var livre in provider.livres) {
-      final categorie = livre.categorie ?? 'Autre';
+      final categorie = (livre.categorie == null || livre.categorie!.isEmpty)
+          ? 'Autre'
+          : livre.categorie!;
       livresParCategorie.putIfAbsent(categorie, () => []).add(livre);
     }
 
     return provider.chargement
         ? const Center(child: CircularProgressIndicator())
         : livresParCategorie.isEmpty
-        ? const Center(child: Text('Aucune catégorie disponible'))
+        ? Center(child: Text(l10n.aucuneCategorie))
         : ListView.builder(
       padding: const EdgeInsets.all(16),
       itemCount: livresParCategorie.keys.length,
@@ -57,7 +61,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
               categorie,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            subtitle: Text('${livres.length} livre(s)'),
+            subtitle: Text(l10n.livreNombre(livres.length)),
             trailing: const Icon(Icons.arrow_forward_ios),
             onTap: () {
               Navigator.push(
@@ -77,7 +81,7 @@ class _CatalogueScreenState extends State<CatalogueScreen> {
   }
 }
 
-class LivresCategorieScreen extends StatelessWidget {
+class LivresCategorieScreen extends StatefulWidget {
   final String categorie;
   final List<Livre> livres;
 
@@ -88,21 +92,28 @@ class LivresCategorieScreen extends StatelessWidget {
   });
 
   @override
+  State<LivresCategorieScreen> createState() => _LivresCategorieScreenState();
+}
+
+class _LivresCategorieScreenState extends State<LivresCategorieScreen> {
+  @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF1565C0),
         title: Text(
-          categorie,
+          widget.categorie,
           style: const TextStyle(color: Colors.white),
         ),
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
-        itemCount: livres.length,
+        itemCount: widget.livres.length,
         itemBuilder: (context, index) {
-          final livre = livres[index];
+          final livre = widget.livres[index];
           return Card(
             margin: const EdgeInsets.only(bottom: 12),
             elevation: 3,
@@ -158,7 +169,7 @@ class LivresCategorieScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          livre.disponible ? 'Disponible' : 'Indisponible',
+                          livre.disponible ? l10n.disponible : l10n.indisponible,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -195,12 +206,15 @@ class LivresCategorieScreen extends StatelessWidget {
                             context,
                             listen: false,
                           ).demanderEmprunt(emprunt);
+
+                          if (!mounted) return;
+
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
                                 succes
-                                    ? 'Demande d\'emprunt envoyée !'
-                                    : 'Erreur lors de la demande',
+                                    ? l10n.demandeEmpruntEnvoyee
+                                    : l10n.erreurDemandeEmprunt,
                               ),
                               backgroundColor:
                               succes ? Colors.green : Colors.red,
@@ -209,9 +223,9 @@ class LivresCategorieScreen extends StatelessWidget {
                         },
                         icon: const Icon(Icons.swap_horiz,
                             color: Color(0xFF1565C0)),
-                        label: const Text(
-                          'Demander emprunt',
-                          style: TextStyle(color: Color(0xFF1565C0)),
+                        label: Text(
+                          l10n.demanderEmprunt,
+                          style: const TextStyle(color: Color(0xFF1565C0)),
                         ),
                       ),
                     ),

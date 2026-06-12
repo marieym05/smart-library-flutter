@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../../providers/emprunt_provider.dart';
 
 class GestionEmpruntsScreen extends StatefulWidget {
@@ -32,16 +33,16 @@ class _GestionEmpruntsScreenState extends State<GestionEmpruntsScreen> {
     }
   }
 
-  String _libelleStatut(String statut) {
+  String _libelleStatut(String statut, AppLocalizations l10n) {
     switch (statut) {
       case 'EN_ATTENTE':
-        return 'En attente';
+        return l10n.enAttente;
       case 'CONFIRME':
-        return 'Confirmé';
+        return l10n.statutConfirme;
       case 'RETOURNE':
-        return 'Retourné';
+        return l10n.statutRetourne;
       case 'REFUSE':
-        return 'Refusé';
+        return l10n.statutRefuse;
       default:
         return statut;
     }
@@ -50,12 +51,13 @@ class _GestionEmpruntsScreenState extends State<GestionEmpruntsScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<EmpruntProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: provider.chargement
           ? const Center(child: CircularProgressIndicator())
           : provider.emprunts.isEmpty
-          ? const Center(child: Text('Aucun emprunt'))
+          ? Center(child: Text(l10n.aucunEmprunt))
           : ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: provider.emprunts.length,
@@ -94,7 +96,7 @@ class _GestionEmpruntsScreenState extends State<GestionEmpruntsScreen> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
-                          _libelleStatut(emprunt.status),
+                          _libelleStatut(emprunt.status, l10n),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -129,7 +131,7 @@ class _GestionEmpruntsScreenState extends State<GestionEmpruntsScreen> {
                           size: 16, color: Colors.grey),
                       const SizedBox(width: 4),
                       Text(
-                        'Demande : ${emprunt.loanDate ?? "-"}',
+                        l10n.demandeDate(emprunt.loanDate ?? "-"),
                         style: const TextStyle(fontSize: 12),
                       ),
                     ],
@@ -141,7 +143,7 @@ class _GestionEmpruntsScreenState extends State<GestionEmpruntsScreen> {
                             size: 16, color: Colors.grey),
                         const SizedBox(width: 4),
                         Text(
-                          'Retour prévu : ${emprunt.returnDate}',
+                          l10n.retourPrevu(emprunt.returnDate!),
                           style: const TextStyle(fontSize: 12),
                         ),
                       ],
@@ -154,37 +156,39 @@ class _GestionEmpruntsScreenState extends State<GestionEmpruntsScreen> {
                         TextButton.icon(
                           onPressed: () async {
                             await provider.confirmer(emprunt.id!);
+                            if (!mounted) return;
                             ScaffoldMessenger.of(context)
                                 .showSnackBar(
-                              const SnackBar(
-                                content: Text('Emprunt confirmé !'),
+                              SnackBar(
+                                content: Text(l10n.empruntConfirme),
                                 backgroundColor: Colors.green,
                               ),
                             );
                           },
                           icon: const Icon(Icons.check_circle,
                               color: Colors.green),
-                          label: const Text(
-                            'Confirmer',
-                            style: TextStyle(color: Colors.green),
+                          label: Text(
+                            l10n.confirmer,
+                            style: const TextStyle(color: Colors.green),
                           ),
                         ),
                         TextButton.icon(
                           onPressed: () async {
                             await provider.refuser(emprunt.id!);
+                            if (!mounted) return;
                             ScaffoldMessenger.of(context)
                                 .showSnackBar(
-                              const SnackBar(
-                                content: Text('Emprunt refusé !'),
+                              SnackBar(
+                                content: Text(l10n.empruntRefuse),
                                 backgroundColor: Colors.red,
                               ),
                             );
                           },
                           icon: const Icon(Icons.cancel,
                               color: Colors.red),
-                          label: const Text(
-                            'Refuser',
-                            style: TextStyle(color: Colors.red),
+                          label: Text(
+                            l10n.refuser,
+                            style: const TextStyle(color: Colors.red),
                           ),
                         ),
                       ],
@@ -195,18 +199,19 @@ class _GestionEmpruntsScreenState extends State<GestionEmpruntsScreen> {
                       child: TextButton.icon(
                         onPressed: () async {
                           await provider.retourner(emprunt.id!);
+                          if (!mounted) return;
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Retour enregistré !'),
+                            SnackBar(
+                              content: Text(l10n.retourEnregistre),
                               backgroundColor: Colors.green,
                             ),
                           );
                         },
                         icon: const Icon(Icons.assignment_return,
                             color: Colors.blue),
-                        label: const Text(
-                          'Marquer retourné',
-                          style: TextStyle(color: Colors.blue),
+                        label: Text(
+                          l10n.marquerRetourne,
+                          style: const TextStyle(color: Colors.blue),
                         ),
                       ),
                     ),

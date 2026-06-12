@@ -40,5 +40,67 @@
   "description": "الوصف",
   "quantite": "الكمية",
   "deconnexion": "تسجيل الخروج",
-  "langue": "اللغة"
+  "langue": "اللغة",
+
+  "remplirChamps": "يرجى ملء جميع الحقول",
+  "inscriptionReussie": "تم التسجيل بنجاح! سجل دخولك.",
+  "erreurInscription": "خطأ أثناء التسجيل",
+  "erreurConnexion": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+  "creerCompte": "إنشاء حساب",
+  "monProfil": "ملفي الشخصي",
+  "profilMisAJour": "تم تحديث الملف الشخصي بنجاح!",
+  "erreurMiseAJour": "خطأ أثناء التحديث",
+  "sauvegarder": "حفظ",
+  "seDeconnecter": "تسجيل الخروج",
+  "enAttente": "في الانتظار",
+  "confirmes": "مؤكدة",
+  "tableauDeBord": "لوحة التحكم",
+  "empruntConfirme": "تم تأكيد الاستعارة!",
+  "empruntRefuse": "تم رفض الاستعارة!",
+  "retourEnregistre": "تم تسجيل الإرجاع!",
+  "marquerRetourne": "تحديد كمرجع",
+  "confirmerSuppressionLivre": "تأكيد الحذف",
+  "voulezVousSupprimerLivre": "هل تريد حقًا حذف هذا الكتاب؟",
+  "aucuneCategorie": "لا توجد فئات متاحة",
+  "demandeEmpruntEnvoyee": "تم إرسال طلب الاستعارة!",
+  "erreurDemandeEmprunt": "خطأ أثناء إرسال الطلب",
+  "aucunEmpruntAttente": "لا توجد استعارات حالياً",
+  "demandeDate": "الطلب: {date}",
+  "@demandeDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "retourPrevu": "الإرجاع المتوقع: {date}",
+  "@retourPrevu": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "modifierLivre": "تعديل الكتاب",
+  "titreObligatoire": "العنوان *",
+  "auteurObligatoire": "المؤلف *",
+  "quantiteObligatoire": "الكمية *",
+  "livreNombre": "{count} كتاب",
+  "@livreNombre": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmerSuppressionUtilisateur": "هل تريد حقًا حذف هذا المستخدم؟",
+  "aucunUtilisateur": "لا يوجد مستخدمون",
+  "queVoulezVousFaire": "ماذا تريد أن تفعل؟",
+  "catalogue": "الكتالوج",
+  "dispoAbbreviation": "متاح",
+  "indispoAbbreviation": "غير متاح",
+  "demanderEmprunt": "طلب استعارة",
+  "statutRetourne": "تم إرجاعه",
+  "statutRefuse": "مرفوض",
+  "statutConfirme": "مؤكد"
 }

@@ -40,5 +40,68 @@
   "description": "Description",
   "quantite": "Quantité",
   "deconnexion": "Déconnexion",
-  "langue": "Langue"
+  "langue": "Langue",
+  "mesEmprunts": "Mes emprunts",
+
+  "remplirChamps": "Veuillez remplir tous les champs",
+  "inscriptionReussie": "Inscription réussie ! Connectez-vous.",
+  "erreurInscription": "Erreur lors de l'inscription",
+  "erreurConnexion": "Email ou mot de passe incorrect",
+  "creerCompte": "Créer un compte",
+  "monProfil": "Mon profil",
+  "profilMisAJour": "Profil mis à jour avec succès !",
+  "erreurMiseAJour": "Erreur lors de la mise à jour",
+  "sauvegarder": "Sauvegarder",
+  "seDeconnecter": "Se déconnecter",
+  "enAttente": "En attente",
+  "confirmes": "Confirmés",
+  "tableauDeBord": "Tableau de bord",
+  "empruntConfirme": "Emprunt confirmé !",
+  "empruntRefuse": "Emprunt refusé !",
+  "retourEnregistre": "Retour enregistré !",
+  "marquerRetourne": "Marquer retourné",
+  "confirmerSuppressionLivre": "Confirmer la suppression",
+  "voulezVousSupprimerLivre": "Voulez-vous vraiment supprimer ce livre ?",
+  "aucuneCategorie": "Aucune catégorie disponible",
+  "demandeEmpruntEnvoyee": "Demande d'emprunt envoyée !",
+  "erreurDemandeEmprunt": "Erreur lors de la demande",
+  "aucunEmpruntAttente": "Aucun emprunt pour le moment",
+  "demandeDate": "Demande : {date}",
+  "@demandeDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "retourPrevu": "Retour prévu : {date}",
+  "@retourPrevu": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "modifierLivre": "Modifier le livre",
+  "titreObligatoire": "Titre *",
+  "auteurObligatoire": "Auteur *",
+  "quantiteObligatoire": "Quantité *",
+  "livreNombre": "{count} livre(s)",
+  "@livreNombre": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmerSuppressionUtilisateur": "Voulez-vous vraiment supprimer cet utilisateur ?",
+  "aucunUtilisateur": "Aucun utilisateur",
+  "queVoulezVousFaire": "Que voulez-vous faire ?",
+  "catalogue": "Catalogue",
+  "dispoAbbreviation": "Dispo",
+  "indispoAbbreviation": "Indispo",
+  "demanderEmprunt": "Demander emprunt",
+  "statutRetourne": "Retourné",
+  "statutRefuse": "Refusé",
+  "statutConfirme": "Confirmé"
 }

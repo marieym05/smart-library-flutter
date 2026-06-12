@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:bibliotheque_app/l10n/app_localizations.dart';
 import '../../providers/livre_provider.dart';
 import '../../models/livre.dart';
 
@@ -19,6 +20,7 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
   }
 
   void _afficherFormulaire({Livre? livre}) {
+    final l10n = AppLocalizations.of(context)!;
     final _titreController =
     TextEditingController(text: livre?.titre ?? '');
     final _auteurController =
@@ -48,7 +50,7 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                livre == null ? 'Ajouter un livre' : 'Modifier le livre',
+                livre == null ? l10n.ajouterLivre : l10n.modifierLivre,
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -58,7 +60,7 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
               TextField(
                 controller: _titreController,
                 decoration: InputDecoration(
-                  labelText: 'Titre *',
+                  labelText: l10n.titreObligatoire,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -68,7 +70,7 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
               TextField(
                 controller: _auteurController,
                 decoration: InputDecoration(
-                  labelText: 'Auteur *',
+                  labelText: l10n.auteurObligatoire,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -78,7 +80,7 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
               TextField(
                 controller: _categorieController,
                 decoration: InputDecoration(
-                  labelText: 'Catégorie',
+                  labelText: l10n.categorie,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -89,7 +91,7 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
                 controller: _descriptionController,
                 maxLines: 2,
                 decoration: InputDecoration(
-                  labelText: 'Description',
+                  labelText: l10n.description,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -100,7 +102,7 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
                 controller: _quantiteController,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: 'Quantité *',
+                  labelText: l10n.quantiteObligatoire,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -142,10 +144,11 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
                     } else {
                       await provider.modifier(livre.id!, nouveauLivre);
                     }
+                    if (!mounted) return;
                     Navigator.pop(context);
                   },
                   child: Text(
-                    livre == null ? 'Ajouter' : 'Modifier',
+                    livre == null ? l10n.ajouter : l10n.modifier,
                     style: const TextStyle(fontSize: 16),
                   ),
                 ),
@@ -158,15 +161,16 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
   }
 
   void _confirmerSuppression(int id) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Confirmer la suppression'),
-        content: const Text('Voulez-vous vraiment supprimer ce livre ?'),
+        title: Text(l10n.confirmerSuppressionLivre),
+        content: Text(l10n.voulezVousSupprimerLivre),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Annuler'),
+            child: Text(l10n.annuler),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
@@ -174,9 +178,9 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
               Provider.of<LivreProvider>(context, listen: false).supprimer(id);
               Navigator.pop(context);
             },
-            child: const Text(
-              'Supprimer',
-              style: TextStyle(color: Colors.white),
+            child: Text(
+              l10n.supprimer,
+              style: const TextStyle(color: Colors.white),
             ),
           ),
         ],
@@ -187,12 +191,13 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<LivreProvider>(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: provider.chargement
           ? const Center(child: CircularProgressIndicator())
           : provider.livres.isEmpty
-          ? const Center(child: Text('Aucun livre'))
+          ? Center(child: Text(l10n.aucunLivre))
           : ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: provider.livres.length,
@@ -232,7 +237,7 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      livre.disponible ? 'Dispo' : 'Indispo',
+                      livre.disponible ? l10n.dispoAbbreviation : l10n.indispoAbbreviation,
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 10,
@@ -257,9 +262,9 @@ class _GestionLivresScreenState extends State<GestionLivresScreen> {
         onPressed: () => _afficherFormulaire(),
         backgroundColor: const Color(0xFF1565C0),
         icon: const Icon(Icons.add, color: Colors.white),
-        label: const Text(
-          'Ajouter un livre',
-          style: TextStyle(color: Colors.white),
+        label: Text(
+          l10n.ajouterLivre,
+          style: const TextStyle(color: Colors.white),
         ),
       ),
     );
